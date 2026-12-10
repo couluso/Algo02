@@ -22,11 +22,11 @@ public class Clients : MonoBehaviour
         Ramen,
         Takoyaki,
         Onigiri,
+        Plushies,
         None
     }
-   
-    List<int> difficulty = new List<int> ();
-    
+
+    int[] difficulty = new int[4] { 25, 50, 75, 100 };
 
     ItemType[] items =
     {
@@ -34,15 +34,21 @@ public class Clients : MonoBehaviour
 
     };
    
-    public ItemType objets;
+    public List<ItemType> objets = new List<ItemType>();
+    public int x;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         client = GetComponent<NavMeshAgent>();
+        
+        x = difficulty[Random.Range(0,difficulty.Length)];
 
-        objets = items[Random.Range(0, items.Length)];
+        for(int i = 0; i < (x/25); i++)
+        {
+            objets.Add(items[Random.Range(0, items.Length-1)]);
+        }
     }
 
     // Update is called once per frame
