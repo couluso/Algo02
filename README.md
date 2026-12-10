@@ -20,10 +20,12 @@ Les clients arrivent au guichet et demandent un meuble, le(s) joueur(s) doit(ven
         - Le spawn des clients se fait dans cette ordre là
 
 - Liste :
-    - Liste de matériaux :
-        - Bois, Acier, Plastique
-    - Liste de meubles possibles
-        - Chaise, Commode, Table, Armoire
+    - Liste de vêtements :
+        - Shirt, Pants, Caps
+    - Liste de boissons :
+        - sprite, Coca, Fanta
+    - Liste de Nourriture :
+      	- Ramen, Takoyamescouilles, Oniggeri
 
 - File :
     - File de clients aléatoires qui s'accumulent
@@ -33,7 +35,4 @@ Les clients arrivent au guichet et demandent un meuble, le(s) joueur(s) doit(ven
         - Utilise l'objet tout en haut en priorité
 
 - Dictionnaire :
-    - Chaise = bois, bois, acier
-    - Table = bois, bois, acier, acier
-    - Armoire = bois, bois, bois, plastique, acier
-    - Commode = bois, bois, plastique, acier
+    - 
