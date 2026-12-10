@@ -22,6 +22,7 @@ public class Clients : MonoBehaviour
         Ramen,
         Takoyaki,
         Onigiri,
+        Plushies,
         None
     }
    
