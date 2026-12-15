@@ -37,10 +37,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.E))
-        {
-            servir();
-        }   
+
     }
 
     private IEnumerator clientSpawn()
@@ -69,7 +66,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void servir()
+    public void servir()
     {
         GameObject prochainClient = npcs.Dequeue();
 
