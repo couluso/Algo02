@@ -14,7 +14,16 @@ public class GameManager : MonoBehaviour
     GameObject clientPrefab;
 
     [SerializeField]
-    Transform cibleStand;
+    Transform cibleGuichet;
+
+    [SerializeField]
+    GameObject cibleConvention;
+
+    [SerializeField]
+    GameObject cibleStand1;
+
+    [SerializeField]
+    GameObject cibleStand2;
 
     [SerializeField]
     GameObject cibleSortie;
@@ -23,7 +32,7 @@ public class GameManager : MonoBehaviour
 
     public float espace = 1.5f;
 
-    Vector3 ogPos = new Vector3(-30,0,-8);
+    Vector3 ogPos = new Vector3(-30, 0, -8);
 
 
 
@@ -57,7 +66,7 @@ public class GameManager : MonoBehaviour
 
                 npcs.Enqueue(go);
 
-                go.GetComponent<Clients>().comeHere(cibleStand.transform.position);
+                go.GetComponent<Clients>().comeHere(cibleGuichet.transform.position);
                 compte++;
             }
             FaireAvancerLaFile();
@@ -68,15 +77,19 @@ public class GameManager : MonoBehaviour
 
     public void servir()
     {
-        GameObject prochainClient = npcs.Dequeue();
+        if (npcs.Peek() != null)
+        {
+            GameObject prochainClient = npcs.Dequeue();
 
-        if (prochainClient == null) return;
+            prochainClient.GetComponent<Clients>().comeHere(cibleConvention.transform.position);
 
-        prochainClient.GetComponent<Clients>().comeHere(cibleSortie.transform.position);
+            StartCoroutine(DetruireQuandArriver(prochainClient));
 
-        StartCoroutine(DetruireQuandArriver(prochainClient));
+            FaireAvancerLaFile();
+        }
 
-        FaireAvancerLaFile();
+        else return;
+
     }
 
     private IEnumerator DetruireQuandArriver(GameObject client)
@@ -107,7 +120,7 @@ public class GameManager : MonoBehaviour
         foreach (GameObject client in npcs)
         {
             // Place 0 = sur "attente", Place 1 = reculé de 1.5m, Place 2 = reculé de 3m...
-            Vector3 position = cibleStand.position - (cibleStand.right * place * espace);
+            Vector3 position = cibleGuichet.position - (cibleGuichet.right * place * espace);
 
             client.GetComponent<Clients>().comeHere(position);
             place++;
