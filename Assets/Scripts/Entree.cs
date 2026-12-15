@@ -22,7 +22,7 @@ public class Entree : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        this.GetComponent<Renderer>().material.color = Color.gray;
+        this.GetComponent<Renderer>().material.color = Color.white;
         dedans = true;
     }
 
