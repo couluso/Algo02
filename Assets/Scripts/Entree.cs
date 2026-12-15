@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +8,8 @@ public class Entree : MonoBehaviour
 {
 
     bool dedans = false;
+
+    bool coold = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,9 +20,20 @@ public class Entree : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && dedans)
+        if (Input.GetKeyDown(KeyCode.E) && dedans && !coold)
+        {
             FindAnyObjectByType<GameManager>().servir();
+            StartCoroutine(GestionCooldown());
+        }
     }
+
+    IEnumerator GestionCooldown()
+    {
+        coold = true;
+        yield return new WaitForSeconds(2f);
+        coold = false;
+    }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -31,5 +46,6 @@ public class Entree : MonoBehaviour
         this.GetComponent<Renderer>().material.color = Color.black;
         dedans = false;
     }
+
 
 }

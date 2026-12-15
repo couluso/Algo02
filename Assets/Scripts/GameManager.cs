@@ -77,7 +77,7 @@ public class GameManager : MonoBehaviour
 
     public void servir()
     {
-        if (npcs.Peek() != null)
+        if (npcs.Count > 0)
         {
             GameObject prochainClient = npcs.Dequeue();
 
