@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -8,8 +9,6 @@ public class Clients : MonoBehaviour
 {
 
     NavMeshAgent client;
-
-    
 
     public enum ItemType
     {
@@ -26,7 +25,7 @@ public class Clients : MonoBehaviour
         None
     }
 
-    int[] difficulty = new int[4] { 25, 50, 75, 100 };
+    int[] difficulty = new int[4] { 1, 2, 3, 4 };
 
     ItemType[] items =
     {
@@ -37,26 +36,91 @@ public class Clients : MonoBehaviour
     public List<ItemType> objets = new List<ItemType>();
     public int x;
 
+    Transform cibleConvention;
+    Transform[] stands;
+    Transform cibleSortie;
+
+    public bool waitOrder;
+    bool servi;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         client = GetComponent<NavMeshAgent>();
-        
-        x = difficulty[Random.Range(0,difficulty.Length)];
+    }
 
-        for(int i = 0; i < (x/25); i++)
+    public void rdv(Transform convention, Transform[] listestands, Transform sortie)
+    {
+        cibleConvention = convention;
+        stands = listestands;
+        cibleSortie = sortie;
+    }
+
+    public void DermarrerParcours()
+    {
+        StartCoroutine(Parcours());
+    }
+
+    IEnumerator Parcours()
+    {
+        while (true)
         {
-            objets.Add(items[Random.Range(0, items.Length)]);
+            // 1. Aller à la convention et y rester x secondes
+            comeHere(cibleConvention.position);
+            yield return AttendreArrivee();
+            yield return new WaitForSeconds(Random.Range(5f, 15f));
+
+            // 2. Choisir un stand au hasard
+            Transform stand = stands[Random.Range(0, stands.Length)];
+            comeHere(stand.position);
+            yield return AttendreArrivee();
+
+            // 3. Générer la commande et attendre d'être servi
+            CreateCommande();
+            servi = false;
+            waitOrder = true;
+            yield return new WaitUntil(() => servi);
+            waitOrder = false;
+
+            // 4. Vider la commande
+            objets.Clear();
+
+            // 5. 75 % sortie / 25 % retour convention
+            if (Random.value < 0.75f)
+            {
+                comeHere(cibleSortie.position);
+                yield return AttendreArrivee();
+                Destroy(gameObject);
+                yield break;
+            }
+            // sinon : la boucle recommence et il retourne à la convention
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Servir()
     {
-        
+        if (waitOrder)
+            servi = true;
     }
 
+    void CreateCommande()
+    {
+        objets.Clear();
+        x = difficulty[Random.Range(0, difficulty.Length)];
+
+        for (int i = 0; i < x; i++)
+        {
+            objets.Add(items[Random.Range(0, items.Length - 1)]);
+        }
+
+    }
+
+    IEnumerator AttendreArrivee()
+    {
+        yield return null; // laisse Unity calculer le chemin
+        while (client.pathPending || client.remainingDistance > client.stoppingDistance)
+            yield return null;
+    }
     public void comeHere(Vector3 cible)
     {
         if (client == null)
