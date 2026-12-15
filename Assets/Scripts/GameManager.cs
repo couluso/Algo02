@@ -77,15 +77,19 @@ public class GameManager : MonoBehaviour
 
     public void servir()
     {
-        GameObject prochainClient = npcs.Dequeue();
+        if (npcs.Peek() != null)
+        {
+            GameObject prochainClient = npcs.Dequeue();
 
-        if (prochainClient == null) return;
+            prochainClient.GetComponent<Clients>().comeHere(cibleConvention.transform.position);
 
-        prochainClient.GetComponent<Clients>().comeHere(cibleConvention.transform.position);
+            StartCoroutine(DetruireQuandArriver(prochainClient));
 
-        StartCoroutine(DetruireQuandArriver(prochainClient));
+            FaireAvancerLaFile();
+        }
 
-        FaireAvancerLaFile();
+        else return;
+
     }
 
     private IEnumerator DetruireQuandArriver(GameObject client)
