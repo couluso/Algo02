@@ -2554,7 +2554,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1040812158}
   m_Layer: 0
-  m_Name: FrontStand (3)
+  m_Name: sortie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3763,7 +3763,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1535049933}
   m_Layer: 0
-  m_Name: FrontStand (1)
+  m_Name: stand1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3804,7 +3804,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1568069184}
   m_Layer: 0
-  m_Name: FrontStand (2)
+  m_Name: stand2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
