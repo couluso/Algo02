@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 8154965119086600020}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -185,5 +185,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 8
+  dashDuration: 0.15
   dashDistance: 4
   gravity: 4

@@ -12,8 +12,8 @@
 
 ## Ideas :
 
-Jeu coopératif local de gestin d'un IKEA :
-Les clients arrivent au guichet et demandent un meuble, le(s) joueur(s) doit(vent) aller chercher les matériaux associés et les poser sur la table de construction puis maintenir un touche pour BUILD le meuble. Une fois fait le client et satisfait, s'en va, et laisse la place au suivant.
+Jeu coopératif local de gestion d'un stand de convention :
+Les clients arrivent au guichet et demandent des objets, le(s) joueur(s) doit(vent) aller chercher les articles associés et les poser sur la table de commande puis maintenir un touche pour servir la commande. Une fois fait le client et satisfait, s'en va, et laisse la place au suivant.
 
 - Tableau :
     - Tableau des difficultés des clients (25,50,75,100)
@@ -33,6 +33,7 @@ Les clients arrivent au guichet et demandent un meuble, le(s) joueur(s) doit(ven
 - Pile :
     - Objets portés par le joueur (3 max)
         - Utilise l'objet tout en haut en priorité
+    - objet posé sur le comptoir
 
 - Dictionnaire :
-    - 
+    - liste les items avec un id
