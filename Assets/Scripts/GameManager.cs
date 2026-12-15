@@ -17,16 +17,16 @@ public class GameManager : MonoBehaviour
     Transform cibleGuichet;
 
     [SerializeField]
-    GameObject cibleConvention;
+    Transform cibleConvention;
 
     [SerializeField]
-    GameObject cibleStand1;
+    Transform cibleStand1;
 
     [SerializeField]
-    GameObject cibleStand2;
+    Transform cibleStand2;
 
     [SerializeField]
-    GameObject cibleSortie;
+    Transform cibleSortie;
 
     Queue<GameObject> npcs;
 
@@ -77,20 +77,20 @@ public class GameManager : MonoBehaviour
 
     public void servir()
     {
-        if (npcs.Count > 0)
-        {
-            GameObject prochainClient = npcs.Dequeue();
+        if (npcs.Count == 0) return;
 
-            prochainClient.GetComponent<Clients>().comeHere(cibleConvention.transform.position);
+        GameObject prochainClient = npcs.Dequeue();
 
-            StartCoroutine(DetruireQuandArriver(prochainClient));
+        Clients c = prochainClient.GetComponent<Clients>();
 
-            FaireAvancerLaFile();
-        }
+        c.rdv(cibleConvention, new Transform[]  { cibleStand1, cibleStand2 }, cibleSortie);
+        c.DermarrerParcours();
 
-        else return;
-
+        FaireAvancerLaFile();
     }
+        
+
+       
 
     private IEnumerator DetruireQuandArriver(GameObject client)
     {

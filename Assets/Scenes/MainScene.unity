@@ -4117,10 +4117,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   clientPrefab: {fileID: 8007171599465714473, guid: 3acc8a8c219091f4789f0be25976d889, type: 3}
   cibleGuichet: {fileID: 570325334}
-  cibleConvention: {fileID: 1329466294}
-  cibleStand1: {fileID: 1535049932}
-  cibleStand2: {fileID: 1568069183}
-  cibleSortie: {fileID: 1040812157}
+  cibleConvention: {fileID: 1329466295}
+  cibleStand1: {fileID: 1535049933}
+  cibleStand2: {fileID: 1568069184}
+  cibleSortie: {fileID: 1040812158}
   espace: 2
 --- !u!4 &1640064531
 Transform:
