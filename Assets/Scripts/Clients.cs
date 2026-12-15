@@ -30,7 +30,7 @@ public class Clients : MonoBehaviour
 
     ItemType[] items =
     {
-        ItemType.Shirt,ItemType.Pants,ItemType.Caps,ItemType.Sprite, ItemType.Coca, ItemType.Fanta,ItemType.Ramen, ItemType.Takoyaki, ItemType.Onigiri
+        ItemType.Shirt,ItemType.Pants,ItemType.Caps,ItemType.Sprite, ItemType.Coca, ItemType.Fanta,ItemType.Ramen, ItemType.Takoyaki, ItemType.Onigiri, ItemType.Plushies
 
     };
    
@@ -47,7 +47,7 @@ public class Clients : MonoBehaviour
 
         for(int i = 0; i < (x/25); i++)
         {
-            objets.Add(items[Random.Range(0, items.Length-1)]);
+            objets.Add(items[Random.Range(0, items.Length)]);
         }
     }
 

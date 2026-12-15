@@ -1,10 +1,12 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Entree : MonoBehaviour
 {
-
+    [Header("Input")]
+    [SerializeField] private InputActionReference interactAction;
     bool dedans = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,7 +18,7 @@ public class Entree : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && dedans)
+        if (interactAction.action.WasPressedThisFrame() && dedans)
             FindAnyObjectByType<GameManager>().servir();
     }
 
