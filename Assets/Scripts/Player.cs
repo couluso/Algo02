@@ -23,15 +23,21 @@ public class Player : MonoBehaviour
     Vector3 velocity;
     float dashTimer;
 
+    public bool coold;
+
 
     [Header("Interactions")]
     [SerializeField]
     Transform pointSaisie; //là ou le jouer tiens l'objet
 
     [SerializeField]
-    float rayonInteraction = 1f;
+    float rayonInteraction = 0.75f;
 
     public Stack<Item> pile = new Stack<Item>();
+
+    Collider plusProche;
+    Color couleurOrigine;
+
     public int maxItems = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,34 +64,40 @@ public class Player : MonoBehaviour
 
     public void OnInteract(InputValue value)
     {
-        Collider[] proches = Physics.OverlapSphere(transform.position, 1.5f);
-
-        Collider plusProche = null;
-        float distanceMin = 9999f;
-
-        foreach (Collider c in proches)
-        {
-            // 1. AJOUT : on garde aussi les stands
-            if (c.GetComponent<ItemSource>() == null && c.GetComponent<Item>() == null
-                && c.GetComponent<Distributeur>() == null && c.GetComponent<Stand>() == null)
-                continue;
-
-            float distance = Vector3.Distance(transform.position, c.transform.position);
-            if (distance < distanceMin)
-            {
-                distanceMin = distance;
-                plusProche = c;
-            }
-        }
-
+        //---- PICKUP ----
         if (plusProche == null)
             return;
+
+        Entree entree = plusProche.GetComponent<Entree>();
+        if (entree != null)
+        {
+            if (!coold)
+            {
+                FindAnyObjectByType<GameManager>().servir();
+                StartCoroutine(GestionCooldown());
+            }
+            return;
+        }
 
         // 2. AJOUT : si c'est un stand, on y pose l'objet du dessus
         Stand stand = plusProche.GetComponent<Stand>();
         if (stand != null)
         {
-            stand.Poser(this);
+            stand.Utiliser(this);
+            return;
+        }
+
+        Bloc bloc = plusProche.GetComponent<Bloc>();
+        if (bloc != null)
+        {
+            bloc.Utiliser(this);
+            return;
+        }
+
+        Poubelle poubelle = plusProche.GetComponent<Poubelle>();
+        if (poubelle != null)
+        {
+            poubelle.Jeter(this);
             return;
         }
 
@@ -123,6 +135,8 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        MettreEnSurbrillance(CherchPlusProche());
+
         Vector3 move = new Vector3(moveInput.x, 0f, moveInput.y);
 
         // 1. Le personnage se tourne vers sa direction de déplacement
@@ -152,10 +166,65 @@ public class Player : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
-    /*public IEnumerator Dash()
+    IEnumerator GestionCooldown()
     {
-        speed = 5 * ogspeed;
-        yield return new WaitForSeconds(0.1f);
-        speed = ogspeed;
-    }*/
+        coold = true;
+        yield return new WaitForSeconds(2f);
+        coold = false;
+    }
+
+    Collider CherchPlusProche()
+    {
+        Collider[] proches = Physics.OverlapSphere(transform.position, 1.5f);
+
+        Collider meilleur = null;
+        float distanceMin = 9999f;
+
+        foreach (Collider c in proches)
+        {
+            if (c.GetComponent<ItemSource>() == null && c.GetComponent<Item>() == null && c.GetComponent<Distributeur>() == null && c.GetComponent<Stand>() == null && c.GetComponent<Poubelle>() == null && c.GetComponent<Bloc>() == null && c.GetComponent<Entree>() == null)
+                continue;
+
+            float distance = Vector3.Distance(transform.position, c.transform.position);
+
+            if (distance < distanceMin)
+            {
+                distanceMin = distance;
+                meilleur = c;
+            }
+        }
+
+        return meilleur;
+    }
+
+    Renderer CloseRenderer(Collider c)
+    {
+        Renderer r = c.GetComponentInParent<Renderer>();
+        if (r == null)
+            r = c.GetComponentInChildren<Renderer>();
+        return r;
+    }
+
+    void MettreEnSurbrillance(Collider cible)
+    {
+        if (cible == plusProche)
+            return;
+
+        if (plusProche != null)
+        {
+            Renderer ancien = CloseRenderer(plusProche);
+            if (ancien != null) ancien.material.color = couleurOrigine;
+        }
+        plusProche = cible;
+
+        if (plusProche != null)
+        {
+            Renderer r = CloseRenderer(plusProche);
+            if (r != null)
+            {
+                couleurOrigine = r.material.color;
+                r.material.color = Color.Lerp(couleurOrigine, Color.white, 0.5f);
+            }
+        }
+    }
 }

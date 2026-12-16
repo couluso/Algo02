@@ -71,4 +71,19 @@ public class Stand : MonoBehaviour
         pile.Clear();
     }
 
+    public void Utiliser(Player joueur)
+    {
+        if (joueur.pile.Count > 0)
+            Poser(joueur);
+        else
+            Reprendre(joueur);
+    }
+
+    void Reprendre(Player joueur)
+    {
+        if (pile.Count == 0)
+            return; // rien sur le comptoir
+
+        joueur.Prendre(pile.Pop());
+    }
 }
