@@ -9,9 +9,9 @@ public class Entree : MonoBehaviour
 {
     [Header("Input")]
     [SerializeField] private InputActionReference interactAction;
-    bool dedans = false;
+    public bool dedans = false;
 
-    bool coold = false;
+    public bool coold = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

@@ -1,0 +1,500 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "food-udon-soba-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_food-udon-soba-kit_kake-udon_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_kake-udon_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_kitsune-udon_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_kitsune-udon_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_kitsune-udon_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tempura-soba_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tempura-soba_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tempura-soba_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_zaru-soba_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_zaru-soba_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_food-udon-soba-kit_zaru-soba_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/food-udon-soba-kit.png",
+  "pieces": [
+    {
+      "id": "kake-udon",
+      "file": "food-udon-soba-kit_kake-udon.fbx",
+      "triangles": 7632,
+      "children": [
+        {
+          "name": "KU_Broth",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_food-udon-soba-kit_kake-udon",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kake-udon_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kake-udon_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_food-udon-soba-kit_kake-udon-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": false,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kake-udon_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kake-udon_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 0.5,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/food-udon-soba-kit_kake-udon.png"
+    },
+    {
+      "id": "kitsune-udon",
+      "file": "food-udon-soba-kit_kitsune-udon.fbx",
+      "triangles": 7006,
+      "children": [
+        {
+          "name": "KI_Broth",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_food-udon-soba-kit_kitsune-udon",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_food-udon-soba-kit_kitsune-udon-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": false,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_kitsune-udon_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 0.5,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/food-udon-soba-kit_kitsune-udon.png"
+    },
+    {
+      "id": "tempura-soba",
+      "file": "food-udon-soba-kit_tempura-soba.fbx",
+      "triangles": 7522,
+      "children": [
+        {
+          "name": "TS_Broth",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_food-udon-soba-kit_tempura-soba",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_food-udon-soba-kit_tempura-soba-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": false,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tempura-soba_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 0.62,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/food-udon-soba-kit_tempura-soba.png"
+    },
+    {
+      "id": "tsukimi-soba",
+      "file": "food-udon-soba-kit_tsukimi-soba.fbx",
+      "triangles": 7788,
+      "children": [
+        {
+          "name": "TM_Broth",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_food-udon-soba-kit_tsukimi-soba",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_food-udon-soba-kit_tsukimi-soba-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": false,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_tsukimi-soba_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 0.62,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/food-udon-soba-kit_tsukimi-soba.png"
+    },
+    {
+      "id": "zaru-soba",
+      "file": "food-udon-soba-kit_zaru-soba.fbx",
+      "triangles": 7296,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_food-udon-soba-kit_zaru-soba",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_zaru-soba_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_zaru-soba_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_food-udon-soba-kit_zaru-soba_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/food-udon-soba-kit_zaru-soba.png"
+    }
+  ]
+}
