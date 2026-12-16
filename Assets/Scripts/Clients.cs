@@ -32,12 +32,12 @@ public class Clients : MonoBehaviour
         ItemType.Shirt,ItemType.Pants,ItemType.Caps,ItemType.Sprite, ItemType.Coca, ItemType.Fanta,ItemType.Ramen, ItemType.Takoyaki, ItemType.Onigiri, ItemType.Plushies
 
     };
-   
+
     public List<ItemType> objets = new List<ItemType>();
     public int x;
 
     Transform cibleConvention;
-    Transform[] stands;
+    Stand[] stands;
     Transform cibleSortie;
 
     public bool waitOrder;
@@ -49,7 +49,7 @@ public class Clients : MonoBehaviour
         client = GetComponent<NavMeshAgent>();
     }
 
-    public void rdv(Transform convention, Transform[] listestands, Transform sortie)
+    public void rdv(Transform convention, Stand[] listestands, Transform sortie)
     {
         cibleConvention = convention;
         stands = listestands;
@@ -70,8 +70,8 @@ public class Clients : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(10f, 25f));
 
             // 2. Choisir un stand au hasard
-            Transform stand = stands[Random.Range(0, stands.Length)];
-            comeHere(stand.position);
+            Stand stand = stands[Random.Range(0, stands.Length)];
+            stand.Rejoindre(this);
             yield return AttendreArrivee();
 
             // 3. Générer la commande et attendre d'être servi
@@ -109,7 +109,7 @@ public class Clients : MonoBehaviour
 
         for (int i = 0; i < x; i++)
         {
-            objets.Add(items[Random.Range(0, items.Length - 1)]);
+            objets.Add(items[Random.Range(0, items.Length)]);
         }
 
     }
@@ -124,7 +124,7 @@ public class Clients : MonoBehaviour
     {
         if (client == null)
             client = this.GetComponent<NavMeshAgent>();
-        client.SetDestination(cible);
+        if (!client.SetDestination(cible))
+            Debug.Log(name + " ne peut pas aller à " + cible);
     }
-
 }

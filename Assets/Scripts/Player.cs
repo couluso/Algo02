@@ -59,44 +59,53 @@ public class Player : MonoBehaviour
     public void OnInteract(InputValue value)
     {
         Collider[] proches = Physics.OverlapSphere(transform.position, 1.5f);
-        
+
         Collider plusProche = null;
         float distanceMin = 9999f;
 
         foreach (Collider c in proches)
         {
-            if(c.GetComponent<ItemSource>() == null && c.GetComponent<Item>() == null && c.GetComponent<Distributeur>() == null)
+            // 1. AJOUT : on garde aussi les stands
+            if (c.GetComponent<ItemSource>() == null && c.GetComponent<Item>() == null
+                && c.GetComponent<Distributeur>() == null && c.GetComponent<Stand>() == null)
                 continue;
 
             float distance = Vector3.Distance(transform.position, c.transform.position);
-            if(distance < distanceMin)
+            if (distance < distanceMin)
             {
                 distanceMin = distance;
                 plusProche = c;
             }
         }
 
-            if (plusProche == null)
-                return;
+        if (plusProche == null)
+            return;
 
-            Distributeur distrib = plusProche.GetComponent<Distributeur>();
-        if(distrib != null)
+        // 2. AJOUT : si c'est un stand, on y pose l'objet du dessus
+        Stand stand = plusProche.GetComponent<Stand>();
+        if (stand != null)
+        {
+            stand.Poser(this);
+            return;
+        }
+
+        Distributeur distrib = plusProche.GetComponent<Distributeur>();
+        if (distrib != null)
         {
             distrib.Utiliser(this);
             return;
         }
 
+        ItemSource source = plusProche.GetComponent<ItemSource>();
+        if (source != null)
+        {
+            source.Donner(this);
+            return;
+        }
 
-            ItemSource source = plusProche.GetComponent<ItemSource>();
-            if (source != null)
-            {
-                source.Donner(this);
-                return;
-            }
-
-            Item item = plusProche.GetComponent<Item>();
-            if (item != null)
-                Prendre(item);
+        Item item = plusProche.GetComponent<Item>();
+        if (item != null)
+            Prendre(item);
     }
 
     public void Prendre(Item item)

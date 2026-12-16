@@ -20,10 +20,10 @@ public class GameManager : MonoBehaviour
     Transform cibleConvention;
 
     [SerializeField]
-    Transform cibleStand1;
+    Stand stand1;
 
     [SerializeField]
-    Transform cibleStand2;
+    Stand stand2;
 
     [SerializeField]
     Transform cibleSortie;
@@ -41,12 +41,6 @@ public class GameManager : MonoBehaviour
     {
         npcs = new Queue<GameObject>();
         StartCoroutine(clientSpawn());
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     private IEnumerator clientSpawn()
@@ -69,7 +63,7 @@ public class GameManager : MonoBehaviour
                 go.GetComponent<Clients>().comeHere(cibleGuichet.transform.position);
                 compte++;
             }
-            FaireAvancerLaFile();
+            FaireAvancerLaFile(npcs, cibleGuichet);
 
             yield return new WaitForSeconds(Random.Range(3, 10f));
         }
@@ -83,44 +77,21 @@ public class GameManager : MonoBehaviour
 
         Clients c = prochainClient.GetComponent<Clients>();
 
-        c.rdv(cibleConvention, new Transform[]  { cibleStand1, cibleStand2 }, cibleSortie);
+        c.rdv(cibleConvention, new Stand[]  { stand1, stand2 }, cibleSortie);
         c.DermarrerParcours();
 
-        FaireAvancerLaFile();
-    }
-        
-
-       
-
-    private IEnumerator DetruireQuandArriver(GameObject client)
-    {
-        NavMeshAgent agent = client.GetComponent<NavMeshAgent>();
-
-        // 1. On laisse une frame à Unity pour calculer le nouveau chemin vers "outside"
-        yield return null;
-
-        // 2. Tant que le client n'est pas arrivé (et qu'il existe encore), on attend
-        while (agent.pathPending || agent.remainingDistance > agent.stoppingDistance)
-        {
-            yield return null;
-        }
-
-        // 3. Une fois la boucle finie, il est arrivé : on le détruit
-        if (client != null)
-        {
-            Destroy(client);
-        }
+        FaireAvancerLaFile(npcs, cibleGuichet);
     }
 
 
-    void FaireAvancerLaFile()
+    public void FaireAvancerLaFile(Queue<GameObject> file, Transform depart)
     {
         int place = 0;
 
-        foreach (GameObject client in npcs)
+        foreach (GameObject client in file)
         {
             // Place 0 = sur "attente", Place 1 = reculé de 1.5m, Place 2 = reculé de 3m...
-            Vector3 position = cibleGuichet.position - (cibleGuichet.right * place * espace);
+            Vector3 position = depart.position - (depart.right * place * espace);
 
             client.GetComponent<Clients>().comeHere(position);
             place++;
