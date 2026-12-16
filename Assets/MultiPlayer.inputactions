@@ -195,7 +195,7 @@
                 {
                     "name": "",
                     "id": "12fc7c69-8b5f-48da-9a02-5376c9480a32",
-                    "path": "<Gamepad>/buttonNorth",
+                    "path": "<Gamepad>/buttonWest",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
