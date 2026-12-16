@@ -27,6 +27,7 @@ public class Stand : MonoBehaviour
         {
             //SI il y a un client qui attent et que sa commande == comptoir
             premier.Servir(); //On le sert
+            FindAnyObjectByType<AffichageCommandes>().Retirer(premier); //on retire commande
             file.Dequeue(); //il sort de la file
             Vider(); //
             gm.FaireAvancerLaFile(file, pointFile); //on fait avancer les autres clients

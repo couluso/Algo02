@@ -111,6 +111,7 @@ public class Clients : MonoBehaviour
         {
             objets.Add(items[Random.Range(0, items.Length)]);
         }
+        FindAnyObjectByType<AffichageCommandes>().Ajouter(this);
 
     }
 
