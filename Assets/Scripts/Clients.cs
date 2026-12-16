@@ -41,7 +41,7 @@ public class Clients : MonoBehaviour
     Transform cibleSortie;
 
     public bool waitOrder;
-    bool servi;
+    public bool servi;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -67,8 +67,7 @@ public class Clients : MonoBehaviour
         {
             // 1. Aller à la convention et y rester x secondes
             comeHere(cibleConvention.position);
-            yield return AttendreArrivee();
-            yield return new WaitForSeconds(Random.Range(5f, 15f));
+            yield return new WaitForSeconds(Random.Range(10f, 25f));
 
             // 2. Choisir un stand au hasard
             Transform stand = stands[Random.Range(0, stands.Length)];
