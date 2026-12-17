@@ -45,7 +45,8 @@ public class Juice : MonoBehaviour
     Dictionary<Clients, bool> clientsServis = new Dictionary<Clients, bool>();
     Dictionary<Player, int> pilesJoueurs = new Dictionary<Player, int>();
     Dictionary<Distributeur, float> debutRemplissage = new Dictionary<Distributeur, float>();
-    Dictionary<Distributeur, TextMeshPro> textesDistrib = new Dictionary<Distributeur, TextMeshPro>();
+    Dictionary<Distributeur, Transform> barres = new Dictionary<Distributeur, Transform>();
+    HashSet<Distributeur> prets = new HashSet<Distributeur>();
 
     void Start()
     {
@@ -153,7 +154,7 @@ public class Juice : MonoBehaviour
         pilesJoueurs = maintenant;
     }
 
-    // ---------- Distributeurs : compte à rebours au-dessus du gobelet ----------
+    // ---------- Distributeurs : barre qui se remplit au-dessus du gobelet ----------
 
     void VerifierDistributeurs()
     {
@@ -168,7 +169,7 @@ public class Juice : MonoBehaviour
             if (occupe && !debutRemplissage.ContainsKey(d))
             {
                 debutRemplissage[d] = Time.time;
-                textesDistrib[d] = CreerTexteDistrib(d);
+                barres[d] = CreerBarre(d);
                 Sons.Jouer("remplissage", 0.5f);
             }
 
@@ -176,47 +177,67 @@ public class Juice : MonoBehaviour
             if (!occupe && debutRemplissage.ContainsKey(d))
             {
                 debutRemplissage.Remove(d);
-                if (textesDistrib[d] != null)
-                    Destroy(textesDistrib[d].gameObject);
-                textesDistrib.Remove(d);
+                prets.Remove(d);
+                if (barres[d] != null)
+                    Destroy(barres[d].gameObject);
+                barres.Remove(d);
                 continue;
             }
 
             if (!occupe)
                 continue;
 
-            TextMeshPro texte = textesDistrib[d];
-            float restant = d.delai - (Time.time - debutRemplissage[d]);
+            Transform barre = barres[d];
+            Transform remplissage = barre.Find("Remplissage");
 
-            if (restant > 0f)
+            float progres = Mathf.Clamp01((Time.time - debutRemplissage[d]) / d.delai);
+
+            // La barre grandit depuis la gauche
+            remplissage.localScale = new Vector3(progres, 0.7f, 1.2f);
+            remplissage.localPosition = new Vector3(-(1f - progres) / 2f, 0f, -0.1f);
+
+            Renderer rend = remplissage.GetComponent<Renderer>();
+            if (progres < 1f)
             {
-                texte.text = restant.ToString("0.0") + "s";
-                texte.color = Color.Lerp(new Color(1f, 0.35f, 0.2f), new Color(1f, 0.9f, 0.2f), 1f - restant / d.delai);
+                rend.material.color = Color.Lerp(new Color(1f, 0.35f, 0.2f), new Color(1f, 0.9f, 0.2f), progres);
             }
-            else if (texte.text != "OK !")
+            else if (!prets.Contains(d))
             {
-                texte.text = "OK !";
-                texte.color = new Color(0.3f, 1f, 0.3f);
-                EffetPop.Sur(texte.transform, 0.6f);
+                prets.Add(d);
+                rend.material.color = new Color(0.3f, 1f, 0.3f);
+                EffetPop.Sur(barre, 0.4f);
                 Sons.Jouer("pret", 0.7f);
             }
 
             if (Camera.main != null)
-                texte.transform.rotation = Camera.main.transform.rotation;
+                barre.rotation = Camera.main.transform.rotation;
         }
     }
 
-    TextMeshPro CreerTexteDistrib(Distributeur d)
+    Transform CreerBarre(Distributeur d)
     {
-        GameObject go = new GameObject("CompteARebours");
-        go.transform.position = d.pointPose.position + Vector3.up * 1.2f;
+        GameObject barre = new GameObject("BarreRemplissage");
+        barre.transform.position = d.pointPose.position + Vector3.up * 1.2f;
+        barre.transform.localScale = new Vector3(1f, 0.2f, 0.05f);
 
-        TextMeshPro t = go.AddComponent<TextMeshPro>();
-        t.fontSize = 5;
-        t.fontStyle = FontStyles.Bold;
-        t.alignment = TextAlignmentOptions.Center;
-        t.outlineWidth = 0.2f;
-        t.outlineColor = Color.black;
-        return t;
+        GameObject fond = CreerMorceau("Fond", barre.transform, new Color(0.15f, 0.15f, 0.15f));
+        fond.transform.localScale = Vector3.one;
+
+        CreerMorceau("Remplissage", barre.transform, new Color(1f, 0.35f, 0.2f));
+
+        return barre.transform;
+    }
+
+    GameObject CreerMorceau(string nom, Transform parent, Color couleur)
+    {
+        GameObject morceau = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        morceau.name = nom;
+        Destroy(morceau.GetComponent<Collider>()); // ne doit pas gêner le joueur
+        morceau.transform.SetParent(parent, false);
+
+        Renderer rend = morceau.GetComponent<Renderer>();
+        rend.material.color = couleur;
+        rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        return morceau;
     }
 }
