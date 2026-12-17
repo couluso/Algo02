@@ -1,3 +1,4 @@
+# NOT UP DO DATE
 # EXERCICE STRUCTURE DE DONNÉES
 ## Consignes :
 - Utiliser toutes les structures de données qu'on a vu jusqu'à maintenant
