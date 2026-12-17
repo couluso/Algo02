@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using TMPro.EditorUtilities;
 using Unity.VisualScripting;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static Unity.VisualScripting.Member;
 
@@ -36,11 +38,46 @@ public class GameManager : MonoBehaviour
 
 
 
+    [SerializeField] float timer = 450f;
+    public float remainingTime;
+    public float score;
+    public static float scoreFinal;
+
+    [SerializeField] TextMeshProUGUI textTimer;
+    [SerializeField] TextMeshProUGUI scoreText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         npcs = new Queue<GameObject>();
         StartCoroutine(clientSpawn());
+        remainingTime = timer;
+
+        if (scoreText == null)
+        {
+            scoreText = Instantiate(textTimer, textTimer.transform.parent);
+            scoreText.name = "scoreText";
+            scoreText.rectTransform.anchoredPosition = textTimer.rectTransform.anchoredPosition + new Vector2(0f, -50f);
+        }
+    }
+
+
+    private void Update()
+    {
+        if (remainingTime > 0) remainingTime = remainingTime - Time.deltaTime;
+        if (remainingTime <= 0)
+        {
+            scoreFinal = score;
+            FindAnyObjectByType<SceneLoader>().LoadSceneByName("End");
+        }
+
+
+        int secondesTotales = Mathf.CeilToInt(Mathf.Max(remainingTime, 0f));
+        int minutes = secondesTotales / 60;
+        int secondes = secondesTotales % 60;
+        textTimer.text = minutes.ToString("00") + ":" + secondes.ToString("00");
+
+        scoreText.text = Mathf.RoundToInt(score).ToString() + "$";
     }
 
     private IEnumerator clientSpawn()

@@ -43,6 +43,7 @@ public class Clients : MonoBehaviour
     public bool waitOrder;
     public bool servi;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -78,6 +79,7 @@ public class Clients : MonoBehaviour
             CreateCommande();
             servi = false;
             waitOrder = true;
+            stand.MettreAJourAffichage();
             yield return new WaitUntil(() => servi);
             waitOrder = false;
 
@@ -111,8 +113,6 @@ public class Clients : MonoBehaviour
         {
             objets.Add(items[Random.Range(0, items.Length)]);
         }
-        FindAnyObjectByType<AffichageCommandes>().Ajouter(this);
-
     }
 
     IEnumerator AttendreArrivee()

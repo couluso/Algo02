@@ -11,6 +11,8 @@ public class Stand : MonoBehaviour
 
     GameManager gm;
 
+    public AffichageCommandes affichage;
+
     private void Start()
     {
         gm = FindAnyObjectByType<GameManager>();
@@ -27,10 +29,11 @@ public class Stand : MonoBehaviour
         {
             //SI il y a un client qui attent et que sa commande == comptoir
             premier.Servir(); //On le sert
-            FindAnyObjectByType<AffichageCommandes>().Retirer(premier); //on retire commande
             file.Dequeue(); //il sort de la file
+            MettreAJourAffichage(); //on enlève son affiche
             Vider(); //
             gm.FaireAvancerLaFile(file, pointFile); //on fait avancer les autres clients
+            gm.score += Random.Range(8f, 22f);
         }
     }
 
@@ -38,6 +41,11 @@ public class Stand : MonoBehaviour
     {
         file.Enqueue(client.gameObject); //le client rejoint la file
         gm.FaireAvancerLaFile(file, pointFile); //Il se place à sa place dans la file
+    }
+
+    public void MettreAJourAffichage()
+    {
+        affichage.MettreAJour(file);
     }
 
     public void Poser(Player joueur)
