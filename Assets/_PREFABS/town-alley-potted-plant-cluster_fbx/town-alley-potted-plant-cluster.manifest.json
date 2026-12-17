@@ -1,0 +1,799 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "town-alley-potted-plant-cluster",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks-leaf-atlas_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/town-alley-potted-plant-cluster.png",
+  "pieces": [
+    {
+      "id": "pot-small-grass",
+      "file": "town-alley-potted-plant-cluster_pot-small-grass.fbx",
+      "triangles": 752,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-small-grass",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_pot-small-grass.png"
+    },
+    {
+      "id": "pot-medium-shrub",
+      "file": "town-alley-potted-plant-cluster_pot-medium-shrub.fbx",
+      "triangles": 1172,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-medium-shrub",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-medium-shrub-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-medium-shrub-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_pot-medium-shrub.png"
+    },
+    {
+      "id": "pot-large-broadleaf",
+      "file": "town-alley-potted-plant-cluster_pot-large-broadleaf.fbx",
+      "triangles": 1940,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-large-broadleaf",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_pot-large-broadleaf-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-large-broadleaf-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_pot-large-broadleaf.png"
+    },
+    {
+      "id": "planter-rectangular",
+      "file": "town-alley-potted-plant-cluster_planter-rectangular.fbx",
+      "triangles": 1348,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_planter-rectangular",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_planter-rectangular-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_planter-rectangular-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_planter-rectangular.png"
+    },
+    {
+      "id": "styrofoam-box-on-blocks",
+      "file": "town-alley-potted-plant-cluster_styrofoam-box-on-blocks.fbx",
+      "triangles": 1944,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_styrofoam-box-on-blocks",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_styrofoam-box-on-blocks-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_styrofoam-box-on-blocks-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_styrofoam-box-on-blocks.png"
+    },
+    {
+      "id": "cluster-plank-shelf",
+      "file": "town-alley-potted-plant-cluster_cluster-plank-shelf.fbx",
+      "triangles": 9688,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_cluster-plank-shelf",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_cluster-plank-shelf-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-plank-shelf-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_cluster-plank-shelf.png"
+    },
+    {
+      "id": "cluster-block-stand",
+      "file": "town-alley-potted-plant-cluster_cluster-block-stand.fbx",
+      "triangles": 6912,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_town-alley-potted-plant-cluster_cluster-block-stand",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_town-alley-potted-plant-cluster_cluster-block-stand-leaf-atlas",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_pot-small-grass-leaf-atlas_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_town-alley-potted-plant-cluster_cluster-block-stand-leaf-atlas_ORM.png"
+            }
+          ],
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          },
+          "alpha_cutoff": 0.5
+        }
+      ],
+      "preview": "Previews/town-alley-potted-plant-cluster_cluster-block-stand.png"
+    }
+  ]
+}
