@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
         npcs = new Queue<GameObject>();
         int compte = 1;
 
-        while (compte <= 15)
+        while (true)
         {
             for (int i = 0; i < Random.Range(1, 3); i++)
             {
@@ -104,7 +104,7 @@ public class GameManager : MonoBehaviour
             }
             FaireAvancerLaFile(npcs, cibleGuichet);
 
-            yield return new WaitForSeconds(Random.Range(3, 10f));
+            yield return new WaitForSeconds(Random.Range(4, 15f));
         }
     }
 

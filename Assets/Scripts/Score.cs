@@ -10,7 +10,7 @@ public class Score : MonoBehaviour
     private void Start()
     {
         scoreText.text = Mathf.RoundToInt(GameManager.scoreFinal).ToString() + "$";
-        if(GameManager.scoreFinal <= 1700)
+        if(GameManager.scoreFinal <= 750)
         {
             winScreen.SetActive(false);
             looseScreen.SetActive(true);

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8975243589533643841}
   - component: {fileID: 6587234858698915979}
   - component: {fileID: 5139165817744730821}
+  - component: {fileID: 6271626358678665382}
   m_Layer: 0
   m_Name: pants
   m_TagString: Untagged
@@ -104,3 +105,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   type: 1
+--- !u!65 &6271626358678665382
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4641649102835048798}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8521291, y: 0.7545321, z: 0.97182715}
+  m_Center: {x: -0.011026503, y: 0.0009859802, z: -0.00074748707}

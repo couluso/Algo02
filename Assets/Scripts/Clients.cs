@@ -90,7 +90,7 @@ public class Clients : MonoBehaviour
             if (Random.value < 0.75f)
             {
                 comeHere(cibleSortie.position);
-                yield return AttendreArrivee();
+                yield return new WaitForSeconds(15f);
                 Destroy(gameObject);
                 yield break;
             }

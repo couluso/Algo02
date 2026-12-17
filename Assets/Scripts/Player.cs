@@ -36,7 +36,6 @@ public class Player : MonoBehaviour
     public Stack<Item> pile = new Stack<Item>();
 
     Collider plusProche;
-    Color couleurOrigine;
 
     public int maxItems = 3;
 
@@ -205,6 +204,18 @@ public class Player : MonoBehaviour
         return r;
     }
 
+    Surbrillance TrouverSurbrillance(Collider c)
+    {
+        Renderer r = CloseRenderer(c);
+        if (r == null)
+            return null;
+
+        Surbrillance s = r.GetComponent<Surbrillance>();
+        if (s == null)
+            s = r.gameObject.AddComponent<Surbrillance>();
+        return s;
+    }
+
     void MettreEnSurbrillance(Collider cible)
     {
         if (cible == plusProche)
@@ -212,19 +223,18 @@ public class Player : MonoBehaviour
 
         if (plusProche != null)
         {
-            Renderer ancien = CloseRenderer(plusProche);
-            if (ancien != null) ancien.material.color = couleurOrigine;
+            Surbrillance ancien = TrouverSurbrillance(plusProche);
+            if (ancien != null)
+                ancien.Eteindre();
         }
+
         plusProche = cible;
 
         if (plusProche != null)
         {
-            Renderer r = CloseRenderer(plusProche);
-            if (r != null)
-            {
-                couleurOrigine = r.material.color;
-                r.material.color = Color.Lerp(couleurOrigine, Color.white, 0.5f);
-            }
+            Surbrillance nouveau = TrouverSurbrillance(plusProche);
+            if (nouveau != null)
+                nouveau.Allumer();
         }
     }
 }

@@ -31,7 +31,7 @@ public class Stand : MonoBehaviour
             premier.Servir(); //On le sert
             file.Dequeue(); //il sort de la file
             MettreAJourAffichage(); //on enlève son affiche
-            Vider(); //
+            Vider(); //on enlève tout sur le stand
             gm.FaireAvancerLaFile(file, pointFile); //on fait avancer les autres clients
             gm.score += Random.Range(8f, 22f);
         }
